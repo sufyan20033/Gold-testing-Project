@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Thermal Printer Print Styles */
+@media print {
+  /* Hide everything by default */
+  * {
+    visibility: hidden;
+  }
+  
+  /* Only show printable content */
+  .printable-content,
+  .printable-content * {
+    visibility: visible;
+  }
+  
+  /* Position printable content at top-left */
+  .printable-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  
+  /* Hide all non-printable elements */
+  body {
+    margin: 0;
+    padding: 0;
+    background: white !important;
+  }
+  
+  /* Hide modal backdrop and other elements */
+  .fixed,
+  .modal-backdrop,
+  .no-print,
+  header,
+  nav,
+  button:not(.print-only),
+  .bg-black,
+  .bg-opacity-50 {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  
+  /* Thermal printer optimized layout */
+  .thermal-receipt {
+    width: 80mm !important;
+    max-width: 80mm !important;
+    margin: 0;
+    padding: 5mm;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    line-height: 1.2;
+    color: black;
+    background: white;
+  }
+  
+  .thermal-receipt h1 {
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    margin: 0 0 2mm 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .thermal-receipt h2,
+  .thermal-receipt h3 {
+    font-size: 11px;
+    font-weight: bold;
+    margin: 2mm 0 1mm 0;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  
+  .thermal-receipt p {
+    margin: 0.5mm 0;
+    font-size: 10px;
+  }
+  
+  .thermal-receipt .flex {
+    display: flex;
+  }
+  
+  .thermal-receipt .justify-between {
+    justify-content: space-between;
+  }
+  
+  .thermal-receipt .text-center {
+    text-align: center;
+  }
+  
+  .thermal-receipt .text-xs {
+    font-size: 9px;
+  }
+  
+  .thermal-receipt .text-sm {
+    font-size: 10px;
+  }
+  
+  .thermal-receipt .text-base {
+    font-size: 11px;
+  }
+  
+  .thermal-receipt .text-lg {
+    font-size: 12px;
+  }
+  
+  .thermal-receipt .mb-1 {
+    margin-bottom: 1mm;
+  }
+  
+  .thermal-receipt .mb-2 {
+    margin-bottom: 2mm;
+  }
+  
+  .thermal-receipt .mt-2 {
+    margin-top: 2mm;
+  }
+  
+  .thermal-receipt .mt-3 {
+    margin-top: 3mm;
+  }
+  
+  .thermal-receipt .mt-4 {
+    margin-top: 4mm;
+  }
+  
+  .thermal-receipt .uppercase {
+    text-transform: uppercase;
+  }
+  
+  .thermal-receipt .receipt-header {
+    text-align: center;
+    border-bottom: 1px dashed black;
+    padding-bottom: 2mm;
+    margin-bottom: 2mm;
+  }
+  
+  .thermal-receipt .receipt-details {
+    margin: 2mm 0;
+  }
+  
+  .thermal-receipt .receipt-items {
+    border-top: 1px dashed black;
+    border-bottom: 1px dashed black;
+    padding: 1mm 0;
+    margin: 2mm 0;
+  }
+  
+  .thermal-receipt .receipt-footer {
+    text-align: center;
+    margin-top: 2mm;
+    font-size: 9px;
+  }
+  
+  .thermal-receipt .divider {
+    border-top: 1px dashed black;
+    margin: 1mm 0;
+    height: 0;
+  }
+  
+  .thermal-receipt .font-bold {
+    font-weight: bold;
+  }
+  
+  .thermal-receipt .text-right {
+    text-align: right;
+  }
+  
+  .thermal-receipt .border-b {
+    border-bottom: 1px solid black;
+  }
+  
+  .thermal-receipt .border-t {
+    border-top: 1px solid black;
+  }
+  
+  .thermal-receipt .py-1 {
+    padding-top: 1mm;
+    padding-bottom: 1mm;
+  }
+  
+  .thermal-receipt .px-1 {
+    padding-left: 1mm;
+    padding-right: 1mm;
+  }
+  
+  .thermal-receipt .space-y-1 > * + * {
+    margin-top: 1mm;
+  }
+  
+  .thermal-receipt .grid {
+    display: block;
+  }
+  
+  .thermal-receipt .grid-cols-2 > * {
+    display: inline-block;
+    width: 50%;
+  }
+  
+  /* Remove all colors and backgrounds for thermal printing */
+  .thermal-receipt * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  
+  /* Page settings for thermal printer */
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Focus styles for better accessibility */
+.focus\:ring-amber-500:focus {
+  --tw-ring-color: rgb(245 158 11);
+}
+
+/* Custom gradient backgrounds */
+.bg-gradient-amber {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+}
