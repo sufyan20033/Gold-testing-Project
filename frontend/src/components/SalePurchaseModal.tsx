@@ -35,7 +35,7 @@ const SalePurchaseModal: React.FC<SalePurchaseModalProps> = ({ isOpen, onClose, 
     const fetchCustomers = async () => {
       try {
         const token = localStorage.getItem("token");
-        const response = await fetch("http://localhost:8080/customers", {
+        const response = await fetch("/customers", {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -58,7 +58,7 @@ const SalePurchaseModal: React.FC<SalePurchaseModalProps> = ({ isOpen, onClose, 
     const fetchUser = async () => {
       try {
         const token = localStorage.getItem("token");
-        const response = await fetch(`http://localhost:8080/user/${localStorage.getItem("userId")}`, {
+        const response = await fetch(`/user/${localStorage.getItem("userId")}`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -86,7 +86,7 @@ const SalePurchaseModal: React.FC<SalePurchaseModalProps> = ({ isOpen, onClose, 
 
       try {
         const token = localStorage.getItem("token");
-        const response = await fetch("http://localhost:8080/SalePurchases/generate/salepurchase", {
+        const response = await fetch("/SalePurchases/generate/salepurchase", {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -111,7 +111,7 @@ const SalePurchaseModal: React.FC<SalePurchaseModalProps> = ({ isOpen, onClose, 
   const saveReceiptToDB = async (payload: any) => {
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch("http://localhost:8080/SalePurchases/createSalePurchase", {
+      const response = await fetch("/SalePurchases/createSalePurchase", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,

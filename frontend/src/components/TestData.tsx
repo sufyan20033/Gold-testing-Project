@@ -15,7 +15,7 @@ useEffect(() => {
     try {
       const token = localStorage.getItem("token");
 
-      const response = await fetch("http://localhost:8080/receipts", {
+      const response = await fetch("/receipts", {
         method: "GET",
         headers: {
           "Authorization": `Bearer ${token}`,

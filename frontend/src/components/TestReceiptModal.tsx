@@ -39,7 +39,7 @@ const TestReceiptModal: React.FC<TestReceiptModalProps> = ({
     const fetchCustomers = async () => {
       try {
         const token = localStorage.getItem("token");
-        const response = await fetch("http://localhost:8080/customers", {
+        const response = await fetch("/customers", {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -64,7 +64,7 @@ const TestReceiptModal: React.FC<TestReceiptModalProps> = ({
       if (formData.userName) return;
       try {
         const token = localStorage.getItem("token");
-        const response = await fetch(`http://localhost:8080/user/${localStorage.getItem("userId")}`, {
+        const response = await fetch(`/user/${localStorage.getItem("userId")}`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -94,7 +94,7 @@ const TestReceiptModal: React.FC<TestReceiptModalProps> = ({
 
       try {
         const token = localStorage.getItem("token");
-        const response = await fetch("http://localhost:8080/receipts/generate-receipt", {
+        const response = await fetch("/receipts/generate-receipt", {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -135,7 +135,7 @@ const TestReceiptModal: React.FC<TestReceiptModalProps> = ({
   const saveReceiptToDB = async (payload: any) => {
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch("http://localhost:8080/receipts/createReceipt", {
+      const response = await fetch("/receipts/createReceipt", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,

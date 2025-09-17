@@ -20,7 +20,7 @@ const CustomerData: React.FC<CustomerDataProps> = ({ onBack }) => {
 
   const fetchCustomers = async () => {
     try {
-      const res = await fetch("http://localhost:8080/customers", {
+      const res = await fetch("/customers", {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) throw new Error("Failed to fetch customers");
@@ -58,7 +58,7 @@ const CustomerData: React.FC<CustomerDataProps> = ({ onBack }) => {
     if (!window.confirm("Are you sure you want to delete this customer?")) return;
 
     try {
-      const res = await fetch(`http://localhost:8080/customers/deleteCustomer/${id}`, {
+      const res = await fetch(`/customers/deleteCustomer/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -79,12 +79,12 @@ const CustomerData: React.FC<CustomerDataProps> = ({ onBack }) => {
   try {
     const token = localStorage.getItem("token") || "";
 
-    let url = "http://localhost:8080/customers/createCustomer";
+    let url = "/customers/createCustomer";
     let method: "POST" | "PATCH" = "POST";
 
     // 👉 If editing, switch to update endpoint
     if (editingCustomer) {
-      url = `http://localhost:8080/customers/updateCustomer/${editingCustomer.customerId}`;
+      url = `/customers/updateCustomer/${editingCustomer.customerId}`;
       method = "PATCH";
     }
 

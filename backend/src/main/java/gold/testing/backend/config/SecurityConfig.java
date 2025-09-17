@@ -41,10 +41,22 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
-                .cors(cors -> {}) // enable CORS
+                .cors(cors -> {
+                }) // enable CORS
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/**").permitAll() // login/signup open
-                        .anyRequest().authenticated()
+                .requestMatchers("/",
+                        "/auth/**",
+                        "/assets/**",
+                        "/logo.png",
+                        "/", // root index.html
+                        "/index.html",
+                        "/favicon.ico",
+                        "/manifest.json",
+                        "/static/**",
+                        "/frontend/**"
+                ).permitAll()
+                .requestMatchers("/auth/**").permitAll() // login/signup open
+                .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();

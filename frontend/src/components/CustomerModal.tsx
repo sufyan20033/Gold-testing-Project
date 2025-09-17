@@ -72,8 +72,8 @@ const CustomerModal: React.FC<CustomerModalProps> = ({
   setLoading(true);
   try {
     const url = customer
-      ? `http://localhost:8080/customers/updateCustomer/${customer.customerId}`
-      : "http://localhost:8080/customers/createCustomer";
+      ? `/customers/updateCustomer/${customer.customerId}`
+      : "/customers/createCustomer";
     const method = customer ? "PATCH" : "POST";
 
     const token = localStorage.getItem("token") || "";
